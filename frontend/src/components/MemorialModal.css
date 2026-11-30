@@ -1,0 +1,318 @@
+.memorial-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 17, 58, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.memorial-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: default;
+}
+
+.memorial-dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 41.6667% minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  width: min(1120px, 100%);
+  height: min(864px, calc(100dvh - 48px));
+  max-height: min(864px, calc(100dvh - 48px));
+  overflow: hidden;
+  background: #f8f9fb;
+  box-shadow: 0 30px 80px rgba(0, 17, 58, 0.35);
+}
+
+.memorial-portrait-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 48px 40px;
+  background: #f1f2f5;
+}
+
+.memorial-portrait {
+  width: min(100%, 387px);
+  aspect-ratio: 1;
+  margin: 0;
+  box-shadow: 0 25px 50px -12px rgba(0, 17, 58, 0.25);
+}
+
+.memorial-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.memorial-caption {
+  padding-top: 20px;
+  color: #475569;
+  font-family: var(--font-heading);
+  font-size: 17px;
+  font-style: italic;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.memorial-content {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 52px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #444650;
+  font-family: var(--font-body);
+}
+
+.memorial-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #c5c6d2;
+  background: #fff;
+  cursor: pointer;
+}
+
+.memorial-close img {
+  width: 18px;
+  height: 18px;
+}
+
+.memorial-close-mobile {
+  display: none;
+}
+
+.memorial-header {
+  padding-right: 36px;
+}
+
+.memorial-eyebrow,
+.memorial-tribute h3 {
+  color: #775a19;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.memorial-header h2 {
+  margin: 14px 0 0;
+  color: #00113a;
+  font-family: var(--font-heading);
+  font-size: 52px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.memorial-dates {
+  margin-top: 8px;
+  color: #00113a;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.memorial-credentials {
+  margin-top: 10px;
+  color: #775a19;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.6;
+  text-transform: uppercase;
+}
+
+.memorial-credentials span {
+  padding: 0 4px;
+}
+
+.memorial-biography,
+.memorial-tribute {
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.memorial-biography {
+  margin-top: 20px;
+}
+
+.memorial-biography p + p,
+.memorial-tribute p + p {
+  margin-top: 20px;
+}
+
+.memorial-tribute {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid #c5c6d2;
+}
+
+.memorial-tribute h3 {
+  margin: 0 0 20px;
+}
+
+.memorial-tribute blockquote {
+  margin: 32px 0 0;
+  padding: 4px 0 4px 24px;
+  border-left: 2px solid #775a19;
+  color: #00113a;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.memorial-action {
+  margin-top: 36px;
+}
+
+.memorial-action button {
+  min-height: 47px;
+  padding: 14px 24px;
+  border: 0;
+  background: #00113a;
+  color: #fff;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.memorial-action button:hover {
+  background: #001a4d;
+}
+
+.memorial-close:focus-visible,
+.memorial-action button:focus-visible {
+  outline: 2px solid #775a19;
+  outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+  .memorial-overlay {
+    padding: 16px;
+  }
+
+  .memorial-dialog {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh - 32px);
+    max-height: calc(100dvh - 32px);
+  }
+
+  .memorial-portrait-panel {
+    padding: 20px 24px 12px;
+  }
+
+  .memorial-portrait {
+    width: min(100%, 160px);
+  }
+
+  .memorial-caption {
+    padding-top: 8px;
+    font-size: 15px;
+  }
+
+  .memorial-content {
+    padding: 24px;
+  }
+
+  .memorial-close {
+    display: none;
+  }
+
+  .memorial-close-mobile {
+    top: 10px;
+    right: 10px;
+    display: grid;
+  }
+
+  .memorial-header {
+    padding-right: 0;
+  }
+
+  .memorial-eyebrow,
+  .memorial-tribute h3 {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .memorial-header h2 {
+    margin-top: 8px;
+    font-size: clamp(32px, 8vw, 42px);
+  }
+
+  .memorial-dates {
+    font-size: 17px;
+  }
+
+  .memorial-credentials {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+  }
+
+  .memorial-biography,
+  .memorial-tribute {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .memorial-biography {
+    margin-top: 16px;
+  }
+
+  .memorial-biography p + p,
+  .memorial-tribute p + p {
+    margin-top: 16px;
+  }
+
+  .memorial-tribute {
+    margin-top: 32px;
+    padding-top: 24px;
+  }
+
+  .memorial-tribute blockquote {
+    margin-top: 24px;
+    padding-left: 16px;
+    font-size: 19px;
+  }
+}
+
+@media (max-width: 380px) {
+  .memorial-portrait-panel {
+    padding: 14px 20px 8px;
+  }
+
+  .memorial-portrait {
+    width: min(100%, 120px);
+  }
+
+  .memorial-content {
+    padding: 20px;
+  }
+}
