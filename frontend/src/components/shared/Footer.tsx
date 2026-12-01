@@ -48,8 +48,13 @@ const Footer: React.FC<FooterProps> = memo(({
 
   const handleServiceNav = (path: string) => {
     if (path.startsWith("/")) {
-      if (path === "/" && window.location.pathname === "/") {
-        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      const [pathname, hash] = path.split("#");
+      if (window.location.pathname === pathname) {
+        if (hash) {
+          document.getElementById(hash)?.scrollIntoView({ behavior: "smooth" });
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+        }
         return;
       }
       navigate(path);
