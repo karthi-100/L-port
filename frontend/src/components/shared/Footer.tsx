@@ -10,6 +10,7 @@ import { useIntersectionObserver } from "../../hooks/useIntersectionObserver";
 
 interface FooterLink {
   label: string;
+  href?: string;
   onClick?: () => void;
 }
 
@@ -29,9 +30,9 @@ const contactInfo = [
 ];
 
 const defaultFooterLinks: FooterLink[] = [
-  { label: "About" },
-  { label: "Practice Areas" },
-  { label: "Experience" },
+  { label: "About", href: "/#about" },
+  { label: "Practice Areas", href: "/#practice" },
+  { label: "Experience", href: "/#about" },
 ];
 
 const Footer: React.FC<FooterProps> = memo(({
@@ -47,6 +48,10 @@ const Footer: React.FC<FooterProps> = memo(({
 
   const handleServiceNav = (path: string) => {
     if (path.startsWith("/")) {
+      if (path === "/" && window.location.pathname === "/") {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+        return;
+      }
       navigate(path);
     } else {
       document.getElementById(path.replace("#", ""))?.scrollIntoView({ behavior: "smooth" });
@@ -73,10 +78,20 @@ const Footer: React.FC<FooterProps> = memo(({
 
         {showServiceLinks && (
           <div>
-            <p style={{ fontFamily: "'Manrope', sans-serif", fontWeight: 700, fontSize: 16, color: "#fff", margin: "0 0 15px" }}>Home</p>
+            <button type="button" onClick={() => handleServiceNav("/")} style={{
+              background: "none", border: "none", padding: 0, textAlign: "left", cursor: "pointer",
+              fontFamily: "'Manrope', sans-serif", fontWeight: 700, fontSize: 16, color: "#fff", margin: "0 0 15px",
+            }}>Home</button>
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              {links.map(({ label, onClick }) => (
-                <a key={label} onClick={onClick} style={{
+              {links.map(({ label, href, onClick }) => (
+                <a key={label} href={href} onClick={(event) => {
+                  if (onClick) {
+                    onClick();
+                  } else if (href) {
+                    event.preventDefault();
+                    handleServiceNav(href);
+                  }
+                }} style={{
                   fontFamily: "'Manrope', sans-serif", fontSize: 16, color: "#fff", textDecoration: "none", lineHeight: "24px", cursor: "pointer",
                   transition: "opacity 0.2s", opacity: 0.8,
                 }} onMouseEnter={(e) => (e.currentTarget.style.opacity = "1")}
